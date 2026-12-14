@@ -103,34 +103,7 @@ likeButton.addEventListener("click", function () {
   likes = likes + 1;
   likeCount.textContent = likes;
 });
-let slideIndex = 1;
-showSlides(slideIndex);
 
-// Next/previous controls
-function plusSlides(n) {
-  showSlides(slideIndex += n);
-}
-
-// Thumbnail image controls
-function currentSlide(n) {
-  showSlides(slideIndex = n);
-}
-
-function showSlides(n) {
-  let i;
-  let slides = document.getElementsByClassName("mySlides");
-  let dots = document.getElementsByClassName("dot");
-  if (n > slides.length) {slideIndex = 1}
-  if (n < 1) {slideIndex = slides.length}
-  for (i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";
-  }
-  for (i = 0; i < dots.length; i++) {
-    dots[i].className = dots[i].className.replace(" active", "");
-  }
-  slides[slideIndex-1].style.display = "block";
-  dots[slideIndex-1].className += " active";
-}
 
 /*
   QUIZ J3: Why do we use "let likes" and not "const likes"?
@@ -193,3 +166,9 @@ factButton.addEventListener("click", function () {
      Write your plan here in normal words first, then try to code it!
   My thoughts: ___
 */
+
+document.querySelectorAll(".slides img").forEach(function (img) {
+  img.addEventListener("click", function () {
+    img.classList.toggle("big");
+  });
+});
