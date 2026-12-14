@@ -1,0 +1,417 @@
+/* ==========================================================
+   Hi Bhevin! This is style.css. It is the CLOTHES of your website.
+   CSS says HOW things look: colours, sizes, spacing, fonts.
+
+   Anything between slash-star and star-slash is a COMMENT.
+   The browser ignores it.
+
+   HOW CSS WORKS (read this first!)
+
+       .card {                  <- WHO to style (things with class="card")
+         background: white;     <- WHAT to change : the new value ;
+         padding: 20px;
+       }
+
+   Don't forget:
+     - the colon  :  between the name and the value
+     - the semicolon  ;  at the end of every line
+     - the curly brackets { } around the rules
+   ========================================================== */
+
+
+/* ==========================================================
+   🎛️ YOUR CONTROL PANEL
+   These are VARIABLES. A variable is a name that stores a value.
+   Change a value here and it changes EVERYWHERE on the site.
+
+   MISSION C1: Change --accent to your favourite colour.
+   You can use a colour name like  orange  or  hotpink,
+   or a hex code like  #ff6600.  (Google "color picker" to find hex codes.)
+   ========================================================== */
+:root {
+  --background: #ece8e3;   /* page colour */
+  --text: #111111;         /* writing colour */
+  --accent: #DA70D6;       /* special highlight colour */
+  --card: #CCCCFF;         /* project card colour */
+
+  --round: 12px;           /* how rounded the corners are (0px = sharp) */
+  --font: "Helvetica Neue", Arial, sans-serif;
+}
+
+/*
+  QUIZ C1: You changed --accent once, but the title, buttons AND links
+  all changed colour. Why?
+    A) The browser copied your colour by accident
+    B) They all use var(--accent), so they all read the same variable
+    C) CSS changes every colour at once
+  My answer: B
+*/
+
+
+/* ========== THEMES ==========
+   When JavaScript adds class="dark" to the body,
+   these new colours REPLACE the ones in the control panel.
+*/
+body.dark {
+  --background: #121212;
+  --text: #f1f1f1;
+  --accent: #CCCCFF;
+  --card: #DA70D6;
+}
+
+/*
+  MISSION J2 (part 1 of 3): Make an "ocean" theme.
+  Copy the whole body.dark block above, paste it under this comment,
+  change "dark" to "ocean", then pick blue-ish colours.
+  (Parts 2 and 3 are in index.html and script.js.)
+*/
+body.ocean {
+  --background: #064273;
+  --text: #f1f1f1;
+  --accent: #CCCCFF;
+  --card: #76b6c4;
+}
+
+/* ========== THE WHOLE PAGE ========== */
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+  transition: background 0.9s, color 0.9s;  /* makes theme changes smooth */
+}
+
+a {
+  color: inherit;          /* links use the same colour as the text around them */
+  text-decoration: none;   /* removes the underline */
+}
+
+
+/* ========== TOP BAR ========== */
+.top-bar {
+  display: flex;                    /* puts things side by side in a row */
+  justify-content: space-between;   /* pushes them to the left and right edges */
+  align-items: center;
+  padding: 16px 40px;
+  border-bottom: 1px solid var(--text);
+}
+
+/*
+  QUIZ C2: What would happen if you deleted  display: flex;  above?
+    A) The logo and the menu would stack on top of each other
+    B) The top bar would turn red
+    C) Nothing
+  Try it! Then put it back. My answer: A
+*/
+
+.logo {
+  font-weight: bold;
+}
+
+.menu a {
+  margin-left: 24px;
+  font-size: 14px;
+  text-transform: uppercase;   /* MAKES THE WORDS CAPITALS */
+}
+
+/*
+  MISSION C2: Make the menu links change colour when your mouse is on them.
+  :hover means "when the mouse is over it".
+  Remove the slash-star and star-slash around the 3 lines below to switch it on.
+*/
+.menu a:hover {
+  color: var(--card);
+}
+
+
+
+/* ========== BIG HELLO SECTION ========== */
+.hero {
+  padding: 80px 40px;
+}
+
+.small-label {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.big-title {
+  font-size: 80px;
+  line-height: 1;
+  letter-spacing: -3px;     /* squeezes the letters closer together */
+  margin: 20px 0;
+  max-width: 900px;
+}
+
+.highlight {
+  color: var(--accent);
+}
+
+/*
+  QUIZ C3: You want the title to be bigger. Which line do you change?
+    A) line-height
+    B) font-size
+    C) max-width
+  My answer: B
+*/
+
+.intro {
+  font-size: 20px;
+  max-width: 500px;
+}
+
+
+/* ========== BUTTONS ========== */
+.button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 16px;
+  border-radius: var(--round);
+  cursor: pointer;          /* shows the little hand when you point at it */
+}
+
+/*
+  MISSION C3: Make buttons grow a tiny bit when you hover over them.
+  Write a NEW rule here for .button:hover
+  Use this line inside it:   transform: scale(1.1);
+  (Look at Mission C2 if you forgot how a hover rule looks.)
+*/
+.button:hover {
+  transform: scale(1.1);
+}
+
+/* ========== SECTIONS ========== */
+.section {
+  padding: 60px 40px;
+  border-top: 1px solid var(--text);
+}
+
+.section-title {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+
+/* ========== PROJECT CARDS ========== */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;    /* the space BETWEEN cards */
+}
+
+/*
+  The line  grid-template-columns: ...  means:
+  "Fit as many columns as you can, each at least 250px wide."
+  That's why cards go into 1 column on a phone and 3 or 4 on a laptop.
+  Try making your browser window thinner and watch!
+*/
+
+.card {
+  background: var(--card);
+  padding: 24px;
+  border-radius: var(--round);
+  box-shadow: 0 8px 20px rgba(50, 50, 50, 50);
+}
+
+/*
+  QUIZ C4: What is the difference between padding and margin?
+    A) They are the same thing
+    B) padding = space INSIDE the box, margin = space OUTSIDE the box
+    C) padding is only for text
+  My answer: B
+*/
+
+.card-picture {
+  font-size: 60px;
+}
+
+.tag {
+  display: inline-block;
+  border: 1px solid var(--text);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 12px;
+}
+
+/*
+  MISSION C4: Give the cards a shadow so they look like they float.
+  Add this line inside the .card rule above:
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  Then play with the numbers. What does each number change?
+*/
+
+
+/* ========== ABOUT + CONTACT ========== */
+.about-text {
+  font-size: 28px;
+  max-width: 700px;
+}
+
+.likes li {
+  font-size: 20px;
+}
+
+.big-link {
+  display: block;
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+.my-photo {
+  width: 300px;        /* Sets a specific width (or use 100% for full width) */
+  max-width: 100%;     /* Ensures it shrinks nicely on mobile screens */
+  height: auto;        /* Prevents the image from looking stretched or squished */
+  display: block;      /* Removes extra spacing underneath the image */
+  border-radius: 10px; /* Optional: adds rounded corners */
+}
+* {box-sizing:border-box}
+
+/* Slideshow container */
+.slideshow-container {
+  max-width: 1000px;
+  position: relative;
+  margin: auto;
+}
+
+/* Hide the images by default */
+.mySlides {
+  display: none;
+}
+
+/* Next & previous buttons */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  margin-top: -22px;
+  padding: 16px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6s ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+}
+
+/* Position the "next button" to the right */
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+/* On hover, add a black background color with a little bit see-through */
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+/* Caption text */
+.text {
+  color: #f2f2f2;
+  font-size: 15px;
+  padding: 8px 12px;
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Number text (1/3 etc) */
+.numbertext {
+  color: #f2f2f2;
+  font-size: 12px;
+  padding: 8px 12px;
+  position: absolute;
+  top: 0;
+}
+
+/* The dots/bullets/indicators */
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
+}
+
+.active, .dot:hover {
+  background-color: #717171;
+}
+
+/* Fading animation */
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from {opacity: .4}
+  to {opacity: 1}
+}
+
+
+
+/* ========== THEME BOX (bottom right corner) ========== */
+.theme-box {
+  position: fixed;    /* stays in the same spot even when you scroll */
+  bottom: 20px;
+  right: 20px;
+  background: var(--card);
+  padding: 12px;
+  border: 1px solid var(--text);
+  border-radius: var(--round);
+}
+
+.theme-box p {
+  margin: 0 0 8px;
+  font-size: 12px;
+}
+
+.theme-box button {
+  cursor: pointer;
+}
+
+/*
+  QUIZ C5: The theme box stays in the corner when you scroll. Which line does that?
+    A) position: fixed;
+    B) padding: 12px;
+    C) border: 1px solid
+  My answer: A
+*/
+
+
+/* ========== FOOTER ========== */
+.footer {
+  padding: 30px 40px;
+  border-top: 1px solid var(--text);
+  font-size: 14px;
+}
+
+
+/* ========== PHONES ==========
+   Everything inside here only happens when the screen is
+   600px wide or smaller (like a phone).
+*/
+@media (max-width: 600px) {
+  .big-title {
+    font-size: 44px;
+  }
+  .hero,
+  .section {
+    padding: 40px 20px;
+  }
+}
+
+/*
+  THINK ABOUT IT:
+  1. Open the site on a phone (or make the window thin). What changes? Why do
+     you think the title has to be smaller on a phone?
+  2. If you were designing a theme just for you, what 3 colours would you pick, and why?
+  My thoughts: ___
+*/
