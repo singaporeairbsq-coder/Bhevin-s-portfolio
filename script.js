@@ -54,6 +54,9 @@ helloButton.addEventListener("click", function () {
 const lightButton = document.getElementById("light-button");
 const darkButton = document.getElementById("dark-button");
 const oceanButton = document.getElementById("ocean-button");
+const forestButton = document.getElementById("forest-button");
+const sunsetButton = document.getElementById("sunset-button");
+const neonButton = document.getElementById("neon-button");
 
 // Load saved theme from localStorage (if any)
 const savedTheme = localStorage.getItem("bhevin-theme");
@@ -61,20 +64,17 @@ if (savedTheme) {
   document.body.className = savedTheme;
 }
 
-lightButton.addEventListener("click", function () {
-  document.body.className = "";        // no class = normal colours
-  localStorage.setItem("bhevin-theme", "");
-});
+function setTheme(themeName) {
+  document.body.className = themeName;
+  localStorage.setItem("bhevin-theme", themeName);
+}
 
-darkButton.addEventListener("click", function () {
-  document.body.className = "dark";    // uses the body.dark colours in style.css
-  localStorage.setItem("bhevin-theme", "dark");
-});
-
-oceanButton.addEventListener("click", function () {
-  document.body.className = "ocean";    // uses the body.Ocean colours in style.css
-  localStorage.setItem("bhevin-theme", "ocean");
-});
+lightButton.addEventListener("click", function () { setTheme(""); });
+darkButton.addEventListener("click", function () { setTheme("dark"); });
+oceanButton.addEventListener("click", function () { setTheme("ocean"); });
+forestButton.addEventListener("click", function () { setTheme("forest"); });
+sunsetButton.addEventListener("click", function () { setTheme("sunset"); });
+neonButton.addEventListener("click", function () { setTheme("neon"); });
 
 /*
   QUIZ J2: When you click Dark, JavaScript does NOT change any colours itself.
@@ -93,15 +93,39 @@ oceanButton.addEventListener("click", function () {
 */
 
 // ========== MISSION J3: The Like button ==========
-// The count starts at 0 (or whatever was saved in localStorage).
 let likes = Number(localStorage.getItem("bhevin-likes")) || 0;
 
 const likeButton = document.getElementById("like-button");
 const likeCount = document.getElementById("like-count");
-likeCount.textContent = likes;
-if (likes >= 10) {
-  likeButton.textContent = "❤️ Loved it!";
+
+function updateLikeUI(newLikes) {
+  likes = newLikes;
+  likeCount.textContent = likes;
+  localStorage.setItem("bhevin-likes", likes);
+  if (likes >= 10) {
+    likeButton.textContent = "❤️ Loved it!";
+  }
 }
+
+updateLikeUI(likes);
+
+// Sync likes from Vercel (/api/likes) every 3 seconds
+async function fetchLikes() {
+  try {
+    const res = await fetch("/api/likes");
+    if (res.ok) {
+      const data = await res.json();
+      if (typeof data.likes === "number") {
+        updateLikeUI(data.likes);
+      }
+    }
+  } catch (err) {
+    // Running locally without Vercel API; localStorage fallback is used
+  }
+}
+
+fetchLikes();
+setInterval(fetchLikes, 3000);
 
 function celebrateMilestone(count) {
   const banner = document.createElement("div");
@@ -126,15 +150,22 @@ function celebrateMilestone(count) {
   }
 }
 
-likeButton.addEventListener("click", function () {
-  likes = likes + 1;
-  likeCount.textContent = likes;
-  localStorage.setItem("bhevin-likes", likes);
-  if (likes >= 10) {
-    likeButton.textContent = "❤️ Loved it!";
+likeButton.addEventListener("click", async function () {
+  const nextLikes = likes + 1;
+  updateLikeUI(nextLikes);
+  if (nextLikes > 0 && nextLikes % 10 === 0) {
+    celebrateMilestone(nextLikes);
   }
-  if (likes > 0 && likes % 10 === 0) {
-    celebrateMilestone(likes);
+  try {
+    const res = await fetch("/api/likes", { method: "POST" });
+    if (res.ok) {
+      const data = await res.json();
+      if (typeof data.likes === "number") {
+        updateLikeUI(data.likes);
+      }
+    }
+  } catch (err) {
+    // Running locally without Vercel API; localStorage fallback is used
   }
 });
 
