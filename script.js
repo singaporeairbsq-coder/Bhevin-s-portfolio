@@ -55,16 +55,25 @@ const lightButton = document.getElementById("light-button");
 const darkButton = document.getElementById("dark-button");
 const oceanButton = document.getElementById("ocean-button");
 
+// Load saved theme from localStorage (if any)
+const savedTheme = localStorage.getItem("bhevin-theme");
+if (savedTheme) {
+  document.body.className = savedTheme;
+}
+
 lightButton.addEventListener("click", function () {
   document.body.className = "";        // no class = normal colours
+  localStorage.setItem("bhevin-theme", "");
 });
 
 darkButton.addEventListener("click", function () {
   document.body.className = "dark";    // uses the body.dark colours in style.css
+  localStorage.setItem("bhevin-theme", "dark");
 });
 
 oceanButton.addEventListener("click", function () {
   document.body.className = "ocean";    // uses the body.Ocean colours in style.css
+  localStorage.setItem("bhevin-theme", "ocean");
 });
 
 /*
@@ -84,24 +93,49 @@ oceanButton.addEventListener("click", function () {
 */
 
 // ========== MISSION J3: The Like button ==========
-// The count starts at 0. "let" is like const, but it's allowed to change later.
-let likes = 0;
+// The count starts at 0 (or whatever was saved in localStorage).
+let likes = Number(localStorage.getItem("bhevin-likes")) || 0;
 
 const likeButton = document.getElementById("like-button");
 const likeCount = document.getElementById("like-count");
+likeCount.textContent = likes;
+if (likes >= 10) {
+  likeButton.textContent = "❤️ Loved it!";
+}
 
-/*
-  Fill in the blanks ___ below, then delete the slash-star and star-slash
-  around the code so it runs.
+function celebrateMilestone(count) {
+  const banner = document.createElement("div");
+  banner.className = "milestone-banner";
+  banner.textContent = "🎉 " + count + " Likes! Awesome!";
+  document.body.appendChild(banner);
+  setTimeout(function () {
+    banner.remove();
+  }, 2400);
 
-  Clues:
-    - Which word means "when it's clicked"?
-    - likes = likes + 1  means "take likes and add 1 to it"
-    - Which variable shows the number on the page?
-*/
+  const emojis = ["🎉", "✨", "💜", "⭐", "🔥", "🎊"];
+  for (let i = 0; i < 24; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+    piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.animationDelay = Math.random() * 0.4 + "s";
+    document.body.appendChild(piece);
+    setTimeout(function () {
+      piece.remove();
+    }, 2600);
+  }
+}
+
 likeButton.addEventListener("click", function () {
   likes = likes + 1;
   likeCount.textContent = likes;
+  localStorage.setItem("bhevin-likes", likes);
+  if (likes >= 10) {
+    likeButton.textContent = "❤️ Loved it!";
+  }
+  if (likes > 0 && likes % 10 === 0) {
+    celebrateMilestone(likes);
+  }
 });
 
 
@@ -171,4 +205,41 @@ document.querySelectorAll(".slides img").forEach(function (img) {
   img.addEventListener("click", function () {
     img.classList.toggle("big");
   });
+});
+
+// ========== PROJECT FILTER BUTTONS ==========
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-grid .card");
+
+filterButtons.forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    filterButtons.forEach(function (b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+
+    const filter = btn.getAttribute("data-filter");
+    projectCards.forEach(function (card) {
+      const tag = card.querySelector(".tag");
+      const tagText = tag ? tag.textContent.trim() : "";
+      if (filter === "all" || tagText === filter) {
+        card.classList.remove("hidden");
+      } else {
+        card.classList.add("hidden");
+      }
+    });
+  });
+});
+
+// ========== BACK TO TOP BUTTON ==========
+const topButton = document.getElementById("top-button");
+
+window.addEventListener("scroll", function () {
+  if (window.scrollY > 300) {
+    topButton.classList.add("show");
+  } else {
+    topButton.classList.remove("show");
+  }
+});
+
+topButton.addEventListener("click", function () {
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });

@@ -37,6 +37,9 @@
   <title>Bhevin | Portfolio</title>
 
   <!-- This line connects your CSS file (the clothes and colours of the page) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -94,6 +97,13 @@
   <!-- ================= PROJECTS ================= -->
   <section id="projects" class="section">
     <h2 class="section-title">01 / Projects</h2>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="JavaScript">JavaScript</button>
+      <button class="filter-btn" data-filter="Kotlin">Kotlin</button>
+      <button class="filter-btn" data-filter="HTML">HTML</button>
+    </div>
 
     <div class="project-grid">
 
@@ -205,6 +215,8 @@
 
   <!-- ================= THEME BUTTONS ================= -->
   <!-- These change the colours of the whole site. See script.js and style.css. -->
+  <button id="top-button" class="top-button" title="Back to top">↑ Top</button>
+
   <div class="theme-box">
     <p>Pick a theme:</p>
     <button id="light-button">☀️ Light</button>

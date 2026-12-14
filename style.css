@@ -34,8 +34,8 @@
   --accent: #DA70D6;       /* special highlight colour */
   --card: #CCCCFF;         /* project card colour */
 
-  --round: 12px;           /* how rounded the corners are (0px = sharp) */
-  --font: "Helvetica Neue", Arial, sans-serif;
+  --round: 16px;           /* how rounded the corners are (0px = sharp) */
+  --font: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
 }
 
 /*
@@ -73,13 +73,17 @@ body.ocean {
 }
 
 /* ========== THE WHOLE PAGE ========== */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   background: var(--background);
   color: var(--text);
   font-family: var(--font);
-  line-height: 1.5;
-  transition: background 0.9s, color 0.9s;  /* makes theme changes smooth */
+  line-height: 1.6;
+  transition: background 0.5s ease, color 0.5s ease;  /* makes theme changes smooth */
 }
 
 a {
@@ -90,11 +94,16 @@ a {
 
 /* ========== TOP BAR ========== */
 .top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   display: flex;                    /* puts things side by side in a row */
   justify-content: space-between;   /* pushes them to the left and right edges */
   align-items: center;
   padding: 16px 40px;
-  border-bottom: 1px solid var(--text);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  background: var(--background);
+  backdrop-filter: blur(10px);
 }
 
 /*
@@ -106,13 +115,17 @@ a {
 */
 
 .logo {
-  font-weight: bold;
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-size: 18px;
 }
 
 .menu a {
   margin-left: 24px;
   font-size: 14px;
+  font-weight: 600;
   text-transform: uppercase;   /* MAKES THE WORDS CAPITALS */
+  transition: color 0.2s ease;
 }
 
 /*
@@ -121,19 +134,26 @@ a {
   Remove the slash-star and star-slash around the 3 lines below to switch it on.
 */
 .menu a:hover {
-  color: var(--card);
+  color: var(--accent);
 }
 
 
 
 /* ========== BIG HELLO SECTION ========== */
 .hero {
-  padding: 80px 40px;
+  padding: 96px 40px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
 .small-label {
+  display: inline-block;
   font-size: 12px;
-  letter-spacing: 1px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
 }
 
 .big-title {
@@ -169,8 +189,12 @@ a {
   border: none;
   padding: 12px 24px;
   font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
   border-radius: var(--round);
   cursor: pointer;          /* shows the little hand when you point at it */
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 /*
@@ -180,23 +204,130 @@ a {
   (Look at Mission C2 if you forgot how a hover rule looks.)
 */
 .button:hover {
-  transform: scale(1.1);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  filter: brightness(1.05);
 }
 
 /* ========== SECTIONS ========== */
 .section {
-  padding: 60px 40px;
-  border-top: 1px solid var(--text);
+  padding: 72px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
 }
 
 .section-title {
   font-size: 14px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
+  opacity: 0.75;
+  margin-bottom: 28px;
 }
 
 
 /* ========== PROJECT CARDS ========== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.filter-btn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.card.hidden {
+  display: none;
+}
+
+.top-button {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.2s ease;
+  z-index: 6;
+}
+
+.top-button.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.top-button:hover {
+  transform: translateY(-2px);
+}
+
+/* ========== MILESTONE CELEBRATION ========== */
+.milestone-banner {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.8);
+  background: var(--accent);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 20px;
+  font-weight: 800;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  z-index: 20;
+  pointer-events: none;
+  animation: milestonePop 2.4s ease forwards;
+}
+
+@keyframes milestonePop {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.7); }
+  15% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+  25% { transform: translateX(-50%) scale(1); }
+  80% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -20px;
+  font-size: 24px;
+  z-index: 20;
+  pointer-events: none;
+  animation: confettiFall 2.2s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translateY(100vh) rotate(540deg) scale(0.7); }
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -212,9 +343,16 @@ a {
 
 .card {
   background: var(--card);
-  padding: 24px;
+  padding: 28px;
   border-radius: var(--round);
-  box-shadow: 0 8px 20px rgba(50, 50, 50, 50);
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.14);
 }
 
 /*
@@ -261,11 +399,13 @@ a {
   margin-bottom: 20px;
 }
 .my-photo {
-  width: 300px;        /* Sets a specific width (or use 100% for full width) */
+  width: 260px;        /* Sets a specific width (or use 100% for full width) */
   max-width: 100%;     /* Ensures it shrinks nicely on mobile screens */
   height: auto;        /* Prevents the image from looking stretched or squished */
   display: block;      /* Removes extra spacing underneath the image */
-  border-radius: 10px; /* Optional: adds rounded corners */
+  border-radius: var(--round); /* Optional: adds rounded corners */
+  margin: 20px 0;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
 }
 * {box-sizing:border-box}
 
@@ -356,8 +496,9 @@ a {
 }
 
 .about-row { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
-.slides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 750px; min-width: 300px; }
-.slides img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--round); cursor: zoom-in; }
+.slides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 750px; min-width: 300px; }
+.slides img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--round); cursor: zoom-in; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.slides img:hover:not(.big) { transform: scale(1.03); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18); }
 .slides img.big { position: fixed; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; background: rgba(0, 0, 0, 0.85); border-radius: 0; z-index: 10; cursor: zoom-out; }
 
 
@@ -367,18 +508,33 @@ a {
   bottom: 20px;
   right: 20px;
   background: var(--card);
-  padding: 12px;
-  border: 1px solid var(--text);
+  padding: 12px 14px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
   border-radius: var(--round);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  z-index: 6;
 }
 
 .theme-box p {
   margin: 0 0 8px;
   font-size: 12px;
+  font-weight: 600;
 }
 
 .theme-box button {
   cursor: pointer;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  background: var(--background);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  transition: transform 0.15s ease;
+}
+
+.theme-box button:hover {
+  transform: translateY(-1px);
 }
 
 /*
