@@ -1,122 +1,108 @@
 /* ==========================================================
-   Hi Bhevin! This is script.js. It is the BRAIN of your website.
-   JavaScript makes things HAPPEN when you click, type or load the page.
-
-   Lines starting with // are comments. The browser ignores them.
-
-   THE 3 BIG IDEAS IN THIS FILE
-
-   1. FIND something on the page:
-        document.getElementById("hello-button")
-      This looks for the HTML tag that has id="hello-button".
-
-   2. LISTEN for something to happen:
-        button.addEventListener("click", function () { ... });
-      This means "when the button is clicked, do the stuff in { }".
-
-   3. CHANGE something:
-        message.textContent = "Hi!";
-      This changes the words inside a tag.
-
-   SECRET TOOL: Press F12 in your browser (or right-click, then "Inspect")
-   and open the "Console" tab. If your code has a mistake,
-   a red message there tells you which line it's on.
+   Bhevin's Portfolio — script.js
+   Powers themes, likes, fun facts, filters, lightbox,
+   and smooth scroll animations.
    ========================================================== */
 
-
-// ========== EXAMPLE 1: Put this year in the footer ==========
-// "const" makes a VARIABLE: a box with a name that stores something.
+// ========== FOOTER YEAR ==========
 const yearSpot = document.getElementById("year");
-yearSpot.textContent = new Date().getFullYear();
+if (yearSpot) {
+  yearSpot.textContent = new Date().getFullYear();
+}
 
 
-// ========== EXAMPLE 2: The "Say hello" button ==========
+// ========== "SAY HELLO" BUTTON ==========
 const helloButton = document.getElementById("hello-button");
 const helloMessage = document.getElementById("hello-message");
+const greetings = [
+  "Hello! I like to eat bananas!",
+  "Hey there! Welcome to my portfolio!",
+  "Hi! Thanks for checking out my code!",
+  "Yo! Try clicking the Themes button in the corner!"
+];
+let greetingIndex = 0;
 
-helloButton.addEventListener("click", function () {
-  helloMessage.textContent = "Hello! I like to eat bananas!";
-});
-
-/*
-  MISSION J1 (easy): Change the hello message to say something funny.
-  Remember: the words must stay INSIDE the quote marks " ".
-
-  QUIZ J1: What happens if you delete one of the quote marks?
-    A) It still works fine
-    B) The code breaks, and the Console shows a red error
-    C) The message gets louder
-  Try it, look at the Console (F12), then fix it! My answer: B
-*/
-
-
-// ========== EXAMPLE 3: Theme buttons ==========
-const lightButton = document.getElementById("light-button");
-const darkButton = document.getElementById("dark-button");
-const oceanButton = document.getElementById("ocean-button");
-const forestButton = document.getElementById("forest-button");
-const sunsetButton = document.getElementById("sunset-button");
-const neonButton = document.getElementById("neon-button");
-
-// Load saved theme from localStorage (if any)
-const savedTheme = localStorage.getItem("bhevin-theme");
-if (savedTheme) {
-  document.body.className = savedTheme;
+if (helloButton && helloMessage) {
+  helloButton.addEventListener("click", function () {
+    helloMessage.textContent = greetings[greetingIndex];
+    greetingIndex = (greetingIndex + 1) % greetings.length;
+  });
 }
+
+
+// ========== THEMES (WITH COLLAPSIBLE PICKER) ==========
+const themeToggle = document.getElementById("theme-toggle");
+const themeBox = document.getElementById("theme-box");
+const themeButtons = document.querySelectorAll(".theme-box button[data-theme]");
 
 function setTheme(themeName) {
   document.body.className = themeName;
   localStorage.setItem("bhevin-theme", themeName);
+
+  themeButtons.forEach(function (btn) {
+    const isActive = btn.getAttribute("data-theme") === themeName;
+    btn.classList.toggle("active-theme", isActive);
+  });
 }
 
-lightButton.addEventListener("click", function () { setTheme(""); });
-darkButton.addEventListener("click", function () { setTheme("dark"); });
-oceanButton.addEventListener("click", function () { setTheme("ocean"); });
-forestButton.addEventListener("click", function () { setTheme("forest"); });
-sunsetButton.addEventListener("click", function () { setTheme("sunset"); });
-neonButton.addEventListener("click", function () { setTheme("neon"); });
+const savedTheme = localStorage.getItem("bhevin-theme") || "";
+setTheme(savedTheme);
 
-/*
-  QUIZ J2: When you click Dark, JavaScript does NOT change any colours itself.
-  So how do the colours change?
-    A) JavaScript adds class="dark" to the body, and CSS has colours ready for that class
-    B) The browser picks a random dark colour
-    C) The button is secretly a picture
-  My answer: A
+themeButtons.forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    setTheme(btn.getAttribute("data-theme"));
+  });
+});
 
-  MISSION J2 (part 3 of 3): Make your Ocean button work.
-  (You did part 1 in style.css. For part 2, add this to index.html next to the other theme buttons:
-     <button id="ocean-button">🌊 Ocean</button>  )
-  Now copy the darkButton code above, paste it below,
-  and change "dark" to "ocean" in BOTH places (the id and the class).
-  Careful: the id must match EXACTLY, including small letters.
-*/
+if (themeToggle && themeBox) {
+  themeToggle.addEventListener("click", function (event) {
+    event.stopPropagation();
+    const isOpen = !themeBox.hidden;
+    themeBox.hidden = isOpen;
+    themeToggle.setAttribute("aria-expanded", String(!isOpen));
+  });
 
-// ========== MISSION J3: The Like button ==========
+  // Close theme picker when clicking outside it
+  document.addEventListener("click", function (event) {
+    if (!themeBox.hidden && !themeBox.contains(event.target) && event.target !== themeToggle) {
+      themeBox.hidden = true;
+      themeToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+
+// ========== LIKE BUTTON & VERCEL API SYNC ==========
 let likes = Number(localStorage.getItem("bhevin-likes")) || 0;
 
 const likeButton = document.getElementById("like-button");
 const likeCount = document.getElementById("like-count");
 
-function updateLikeUI(newLikes) {
+function updateLikeUI(newLikes, shouldBump) {
   likes = newLikes;
-  likeCount.textContent = likes;
+  if (likeCount) {
+    likeCount.textContent = likes;
+    if (shouldBump) {
+      likeCount.classList.remove("bump");
+      void likeCount.offsetWidth; // restart animation
+      likeCount.classList.add("bump");
+    }
+  }
   localStorage.setItem("bhevin-likes", likes);
-  if (likes >= 10) {
+  if (likeButton && likes >= 10) {
     likeButton.textContent = "❤️ Loved it!";
   }
 }
 
-updateLikeUI(likes);
+updateLikeUI(likes, false);
 
-// Sync likes from Vercel (/api/likes) every 3 seconds
 async function fetchLikes() {
   try {
     const res = await fetch("/api/likes");
     if (res.ok) {
       const data = await res.json();
-      if (typeof data.likes === "number") {
-        updateLikeUI(data.likes);
+      if (typeof data.likes === "number" && data.likes !== likes) {
+        updateLikeUI(data.likes, false);
       }
     }
   } catch (err) {
@@ -150,93 +136,109 @@ function celebrateMilestone(count) {
   }
 }
 
-likeButton.addEventListener("click", async function () {
-  const nextLikes = likes + 1;
-  updateLikeUI(nextLikes);
-  if (nextLikes > 0 && nextLikes % 10 === 0) {
-    celebrateMilestone(nextLikes);
-  }
-  try {
-    const res = await fetch("/api/likes", { method: "POST" });
-    if (res.ok) {
-      const data = await res.json();
-      if (typeof data.likes === "number") {
-        updateLikeUI(data.likes);
-      }
+if (likeButton) {
+  likeButton.addEventListener("click", async function () {
+    const nextLikes = likes + 1;
+    updateLikeUI(nextLikes, true);
+    if (nextLikes > 0 && nextLikes % 10 === 0) {
+      celebrateMilestone(nextLikes);
     }
-  } catch (err) {
-    // Running locally without Vercel API; localStorage fallback is used
-  }
-});
-
-
-/*
-  QUIZ J3: Why do we use "let likes" and not "const likes"?
-    A) Because the number of likes has to CHANGE, and const can't change
-    B) let is shorter to type
-    C) const only works with words
-  My answer: A
-
-  BONUS J3: Make the button say "❤️ Loved it!" after 10 likes.
-  Clue: use an  if  statement:
-      if (likes === 10) {
-        likeButton.textContent = "...";
+    try {
+      const res = await fetch("/api/likes", { method: "POST" });
+      if (res.ok) {
+        const data = await res.json();
+        if (typeof data.likes === "number") {
+          updateLikeUI(data.likes, false);
+        }
       }
-  Where does it need to go? Inside or outside the click function? Why?
-*/
+    } catch (err) {
+      // Running locally without Vercel API; localStorage fallback is used
+    }
+  });
+}
 
 
-// ========== MISSION J4: Random fun fact (a bit harder!) ==========
-/*
-  An ARRAY is a list stored in one variable. It uses square brackets [ ].
-  Each item has a number called an INDEX. The first item is number 0, not 1!
-
-  QUIZ J4: In the list below, what is funFacts[1]?
-    A) "I can solve a Rubik's cube"
-    B) "My favourite food is pizza"
-    C) Nothing, lists start at 1
-  My answer:  b
-
-  Your job:
-  1. Change the facts to real ones about you. Add more if you like!
-  2. In index.html, add a button with id="fact-button" and an empty p with id="fact-text".
-  3. Remove the slash-star and star-slash around the code below.
-  4. Click your button lots of times. Does it change?
-*/
+// ========== RANDOM FUN FACTS (NO IMMEDIATE REPEATS) ==========
 const funFacts = [
   "I can solve a Rubik's cube",
   "My favourite food is pizza",
   "I once stayed up until midnight coding",
-    "I like to play with lego",
-    "I have a dog his name is snoopy",
+  "I like to play with Lego",
+  "I have a dog — his name is Snoopy"
 ];
-
 
 const factButton = document.getElementById("fact-button");
 const factText = document.getElementById("fact-text");
+let lastFactIndex = -1;
 
-factButton.addEventListener("click", function () {
-  // Math.random() gives a random number between 0 and 1 (like 0.73).
-  // We multiply by how many facts there are, then round DOWN to a whole number.
-  const randomNumber = Math.floor(Math.random() * funFacts.length);
-  factText.textContent = funFacts[randomNumber];
-});
+if (factButton && factText) {
+  factButton.addEventListener("click", function () {
+    let randomIndex = Math.floor(Math.random() * funFacts.length);
+    if (funFacts.length > 1 && randomIndex === lastFactIndex) {
+      randomIndex = (randomIndex + 1) % funFacts.length;
+    }
+    lastFactIndex = randomIndex;
+
+    // Restart the gentle rise animation on each new fact
+    factText.style.animation = "none";
+    void factText.offsetWidth;
+    factText.style.animation = "";
+    factText.textContent = funFacts[randomIndex];
+  });
+}
 
 
-/*
-  THINK ABOUT IT:
-  1. Why do we write  funFacts.length  instead of just typing the number 3?
-     (Clue: what happens when you add a 4th fact?)
-  2. Make up your own button idea. What should happen when someone clicks it?
-     Write your plan here in normal words first, then try to code it!
-  My thoughts: ___
-*/
+// ========== IMAGE LIGHTBOX (CLICK OR ESCAPE TO CLOSE) ==========
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const lightboxCaption = document.getElementById("lightbox-caption");
+const lightboxClose = document.getElementById("lightbox-close");
 
-document.querySelectorAll(".slides img").forEach(function (img) {
+function openLightbox(img) {
+  if (!lightbox || !lightboxImg) return;
+  lightboxImg.src = img.src;
+  lightboxImg.alt = img.alt;
+  if (lightboxCaption) {
+    lightboxCaption.textContent = img.alt;
+  }
+  lightbox.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  if (!lightbox) return;
+  lightbox.hidden = true;
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll(".slide-item img").forEach(function (img) {
   img.addEventListener("click", function () {
-    img.classList.toggle("big");
+    openLightbox(img);
   });
 });
+
+if (lightbox) {
+  lightbox.addEventListener("click", function (event) {
+    if (event.target !== lightboxImg) {
+      closeLightbox();
+    }
+  });
+}
+
+if (lightboxClose) {
+  lightboxClose.addEventListener("click", closeLightbox);
+}
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") {
+    closeLightbox();
+    if (themeBox && !themeBox.hidden) {
+      themeBox.hidden = true;
+      themeToggle.setAttribute("aria-expanded", "false");
+    }
+  }
+});
+
 
 // ========== PROJECT FILTER BUTTONS ==========
 const filterButtons = document.querySelectorAll(".filter-btn");
@@ -260,20 +262,26 @@ filterButtons.forEach(function (btn) {
   });
 });
 
-// ========== BACK TO TOP BUTTON & SCROLL PROGRESS BAR ==========
+
+// ========== BACK TO TOP, HEADER SHADOW & SCROLL PROGRESS ==========
+const topBar = document.querySelector(".top-bar");
 const topButton = document.getElementById("top-button");
 const scrollProgress = document.getElementById("scroll-progress");
 
 function updateScrollUI() {
-  if (window.scrollY > 300) {
-    topButton.classList.add("show");
-  } else {
-    topButton.classList.remove("show");
+  const scrollY = window.scrollY;
+
+  if (topBar) {
+    topBar.classList.toggle("scrolled", scrollY > 10);
+  }
+
+  if (topButton) {
+    topButton.classList.toggle("show", scrollY > 300);
   }
 
   if (scrollProgress) {
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = scrollable > 0 ? Math.min((window.scrollY / scrollable) * 100, 100) : 0;
+    const progress = scrollable > 0 ? Math.min((scrollY / scrollable) * 100, 100) : 0;
     scrollProgress.style.width = progress + "%";
   }
 }
@@ -281,30 +289,29 @@ function updateScrollUI() {
 window.addEventListener("scroll", updateScrollUI, { passive: true });
 updateScrollUI();
 
-topButton.addEventListener("click", function () {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
+if (topButton) {
+  topButton.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
 
 // ========== SCROLL REVEAL ANIMATIONS ==========
-// Pick which elements animate in when you scroll down to them.
 const revealTargets = [
   { selector: ".section-title", modifier: "reveal-left" },
   { selector: ".filter-bar", modifier: "" },
   { selector: ".project-grid .card", modifier: "reveal-scale", stagger: 90 },
   { selector: ".about-text", modifier: "" },
   { selector: ".likes li", modifier: "reveal-left", stagger: 80 },
-  { selector: ".slides img", modifier: "reveal-scale", stagger: 100 },
-  { selector: "#contact .big-link", modifier: "" },
-  { selector: ".my-photo", modifier: "reveal-scale" },
-  { selector: "#contact p", modifier: "" },
-  { selector: "#fact-button", modifier: "" }
+  { selector: ".slide-item", modifier: "reveal-scale", stagger: 100 },
+  { selector: ".contact-main", modifier: "" },
+  { selector: ".photo-card", modifier: "reveal-scale" }
 ];
 
 const elementsToReveal = [];
 
 revealTargets.forEach(function (group) {
-  const nodes = document.querySelectorAll(group.selector);
-  nodes.forEach(function (el, index) {
+  document.querySelectorAll(group.selector).forEach(function (el, index) {
     el.classList.add("reveal");
     if (group.modifier) {
       el.classList.add(group.modifier);
@@ -324,7 +331,6 @@ if ("IntersectionObserver" in window) {
         el.classList.add("visible");
         observer.unobserve(el);
 
-        // Clear the stagger delay after the entrance finishes so hover stays snappy
         const delayMs = parseFloat(el.style.transitionDelay) || 0;
         setTimeout(function () {
           el.style.transitionDelay = "";
@@ -341,11 +347,11 @@ if ("IntersectionObserver" in window) {
     revealObserver.observe(el);
   });
 } else {
-  // Fallback for very old browsers: show everything right away
   elementsToReveal.forEach(function (el) {
     el.classList.add("visible", "settled");
   });
 }
+
 
 // ========== HIGHLIGHT ACTIVE MENU LINK ON SCROLL ==========
 const navLinks = document.querySelectorAll(".menu a");
@@ -357,11 +363,7 @@ if ("IntersectionObserver" in window && trackedSections.length > 0) {
       if (entry.isIntersecting) {
         const id = entry.target.getAttribute("id");
         navLinks.forEach(function (link) {
-          if (link.getAttribute("href") === "#" + id) {
-            link.classList.add("nav-active");
-          } else {
-            link.classList.remove("nav-active");
-          }
+          link.classList.toggle("nav-active", link.getAttribute("href") === "#" + id);
         });
       }
     });

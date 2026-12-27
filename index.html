@@ -1,45 +1,18 @@
 <!DOCTYPE html>
-<!--
-  ==========================================================
-  Hi Bhevin! This is index.html. It is the SKELETON of your website.
-  HTML says WHAT is on the page: headings, text, pictures, buttons.
-
-  Anything between these arrow marks is a COMMENT.
-  The browser ignores comments. They are notes for humans.
-
-  HOW HTML WORKS (read this first!)
-  Most things come in pairs of TAGS:
-      <h1>Hello</h1>
-      ^ opening tag  ^ closing tag (has a slash)
-  The words in the middle are what you see on the page.
-
-  Some common tags:
-      h1, h2, h3  = headings (h1 is the biggest and most important)
-      p           = a paragraph of text
-      a           = a link
-      button      = a button you can click
-      section     = a big chunk of the page
-      div         = a box to group things together
-  ==========================================================
--->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Bhevin's personal portfolio showcasing coding projects in JavaScript, Kotlin, and HTML." />
 
-  <!--
-    QUIZ H1: The text inside the title tag below shows up...
-      A) as a big heading on the page
-      B) on the browser TAB at the top of the screen
-      C) nowhere, it is secret
-    My answer: B
-  -->
   <title>Bhevin | Portfolio</title>
 
-  <!-- This line connects your CSS file (the clothes and colours of the page) -->
+  <!-- Simple emoji favicon for the browser tab -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -47,202 +20,182 @@
 
   <!-- ================= TOP BAR ================= -->
   <header class="top-bar">
-    <a class="logo" href="#">BHEVIN</a>
+    <a class="logo" href="#">BHEVIN<span class="logo-dot">.</span></a>
 
-    <nav class="menu">
+    <nav class="menu" aria-label="Main navigation">
       <a href="#projects">Projects</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
+
     <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <!--
-    QUIZ H2: Click "Projects" in the menu. The page jumps down. Why?
-      A) Magic
-      B) href="#projects" jumps to the part of the page with id="projects"
-      C) The browser guesses where to go
-    My answer: ___
-  -->
 
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
 
-  <!-- ================= BIG HELLO SECTION ================= -->
-  <section class="hero">
-    <p class="small-label">PORTFOLIO 2026</p>
+      <p class="small-label">PORTFOLIO 2026</p>
 
-    <!--
-      MISSION H1 (easy):
-      Change the big sentence below so it describes YOU.
-      Keep the span tags around the words you want in colour.
+      <h1 class="big-title">
+        <span class="highlight">I build</span> cool things with code
+      </h1>
 
-      QUIZ H3: What does the span around "I build" do?
-        A) Makes a new line
-        B) Wraps a few words so CSS can colour just those words
-        C) Deletes the words
-      My answer: ___
-    -->
-    <h1 class="big-title">
-      <span class="highlight">I build</span> cool things with code
-    </h1>
+      <p class="intro">
+        Hi, I'm Bhevin. I'm learning HTML, CSS and JavaScript by building this website and experimenting with games and apps.
+      </p>
 
-    <p class="intro">
-      Hi, I'm Bhevin. I'm learning HTML, CSS and JavaScript by building this website.
-    </p>
-
-    <!-- This button is controlled by script.js. Click it and see what happens! -->
-    <button id="hello-button" class="button">Say hello</button>
-    <p id="hello-message"></p>
-  </section>
-
-
-  <!-- ================= PROJECTS ================= -->
-  <section id="projects" class="section">
-    <h2 class="section-title">01 / Projects</h2>
-
-    <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="JavaScript">JavaScript</button>
-      <button class="filter-btn" data-filter="Kotlin">Kotlin</button>
-      <button class="filter-btn" data-filter="HTML">HTML</button>
-    </div>
-
-    <div class="project-grid">
-
-      <!-- ONE PROJECT CARD starts here -->
-      <div class="card">
-        <div class="card-picture">📱</div>
-        <a class="big-link" href="https://github.com/singaporeairbsq-coder/Wordle">Wordle</a>
-        <p>Guess the secret word in limited tries with color-coded letter hints.</p>
-        <p class="tag">JavaScript</p>
-      </div>
-      <!-- ONE PROJECT CARD ends here -->
-
-      <div class="card">
-        <div class="card-picture">💬</div>
-        <h3>CatChat</h3>
-        <p>A messaging app built with Kotlin for chatting with people.</p>
-        <p class="tag">Kotlin</p>
+      <div class="hero-actions">
+        <button id="hello-button" class="button">Say hello</button>
+        <a href="#projects" class="button button-ghost">View projects ↓</a>
       </div>
 
-     <div class="card">
-        <div class="card-picture">🌐</div>
-        <h3>This site</h3>
-        <p>My personal portfolio site showcasing the projects and apps I build.</p>
-        <p class="tag">HTML</p>
+      <p id="hello-message" class="hello-message" role="status" aria-live="polite"></p>
+    </section>
+
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects" class="section">
+      <h2 class="section-title">01 / Projects</h2>
+
+      <div class="filter-bar" role="group" aria-label="Filter projects by technology">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="JavaScript">JavaScript</button>
+        <button class="filter-btn" data-filter="Kotlin">Kotlin</button>
+        <button class="filter-btn" data-filter="HTML">HTML</button>
       </div>
-      <!--
-        MISSION H2: Add a THIRD project card.
-        Step 1: Copy one whole card, from the opening div to its closing div.
-        Step 2: Paste it right here, under this comment.
-        Step 3: Change the emoji, title, words and tag.
-        Step 4: Save and refresh the browser.
-        (Tip: on Windows, press Windows key + . to pick an emoji. On Mac, Ctrl + Cmd + Space.)
 
-        QUIZ H4: If you forget the closing div tag, what will probably happen?
-          A) Nothing at all
-          B) The layout gets messed up because the browser does not know where the box ends
-          C) The computer turns off
-        My answer: B
-      -->
+      <div class="project-grid">
 
+        <article class="card">
+          <div class="card-picture" aria-hidden="true">📱</div>
+          <h3>
+            <a class="card-link" href="https://github.com/singaporeairbsq-coder/Wordle" target="_blank" rel="noopener noreferrer">
+              Wordle <span class="arrow">↗</span>
+            </a>
+          </h3>
+          <p class="card-desc">Guess the secret word in limited tries with color-coded letter hints.</p>
+          <span class="tag">JavaScript</span>
+        </article>
+
+        <article class="card">
+          <div class="card-picture" aria-hidden="true">💬</div>
+          <h3>CatChat</h3>
+          <p class="card-desc">A messaging app built with Kotlin for chatting with people.</p>
+          <span class="tag">Kotlin</span>
+        </article>
+
+        <article class="card">
+          <div class="card-picture" aria-hidden="true">🌐</div>
+          <h3>This site</h3>
+          <p class="card-desc">My personal portfolio site showcasing the projects and apps I build.</p>
+          <span class="tag">HTML</span>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ================= ABOUT ME ================= -->
+    <section id="about" class="section">
+      <h2 class="section-title">02 / About me</h2>
+
+      <p class="about-text">
+        I'm 12 years old and I like games, coding and figuring out how things work.
+      </p>
+
+      <div class="about-row">
+        <ol class="likes">
+          <li>Minecraft</li>
+          <li>Roblox</li>
+          <li>Coding</li>
+        </ol>
+
+        <div class="slides">
+          <figure class="slide-item">
+            <img src="images/minecraft.png" alt="Minecraft" loading="lazy" />
+            <figcaption>Minecraft</figcaption>
+          </figure>
+          <figure class="slide-item">
+            <img src="images/Roblox.png" alt="Me coding in Roblox Studio" loading="lazy" />
+            <figcaption>Roblox Studio</figcaption>
+          </figure>
+          <figure class="slide-item">
+            <img src="images/Wordle.png" alt="My Wordle game" loading="lazy" />
+            <figcaption>Wordle Game</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="section">
+      <h2 class="section-title">03 / Contact</h2>
+
+      <div class="contact-grid">
+        <div class="contact-main">
+          <a class="big-link" href="https://github.com/singaporeairbsq-coder" target="_blank" rel="noopener noreferrer">
+            Say hi to Bhevin <span class="arrow">↗</span>
+          </a>
+
+          <p class="contact-sub">Check out my code on GitHub, leave a like, or grab a random fun fact!</p>
+
+          <div class="contact-actions">
+            <div class="like-group">
+              <button id="like-button" class="button">👍 Like this site</button>
+              <span class="like-pill"><span id="like-count">0</span> likes</span>
+            </div>
+
+            <button id="fact-button" class="button button-ghost">💬 Fun fact</button>
+          </div>
+
+          <p id="fact-text" class="fact-bubble" role="status" aria-live="polite"></p>
+        </div>
+
+        <figure class="photo-card">
+          <img src="images/snoopy.jpg" alt="Bhevin's dog, Snoopy" class="my-photo" loading="lazy" />
+          <figcaption>Meet Snoopy 🐾</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ================= FLOATING CONTROLS ================= -->
+  <button id="top-button" class="top-button" title="Back to top" aria-label="Back to top">↑ Top</button>
+
+  <div class="theme-widget">
+    <div id="theme-box" class="theme-box" hidden>
+      <p>Pick a theme:</p>
+      <div class="theme-buttons">
+        <button id="light-button" data-theme="">☀️ Light</button>
+        <button id="dark-button" data-theme="dark">🌙 Dark</button>
+        <button id="ocean-button" data-theme="ocean">🌊 Ocean</button>
+        <button id="forest-button" data-theme="forest">🌲 Forest</button>
+        <button id="sunset-button" data-theme="sunset">🌅 Sunset</button>
+        <button id="neon-button" data-theme="neon">⚡ Neon</button>
+      </div>
     </div>
-  </section>
+    <button id="theme-toggle" class="theme-toggle" aria-expanded="false" aria-controls="theme-box">
+      🎨 Themes
+    </button>
+  </div>
 
-
-  <!-- ================= ABOUT ME ================= -->
-  <section id="about" class="section">
-    <h2 class="section-title">02 / About me</h2>
-
-    <!--
-      MISSION H3: Write 2 or 3 sentences about yourself.
-      What do you like? What do you want to build one day?
-      Replace the text inside the p tags.
-    -->
-    <p class="about-text">
-      I'm 12 years old and I like games, coding and figuring out how things work.
-    </p>
-
-    <!--
-      MISSION H4: Make a list of 3 things you like.
-      ul means "unordered list" (bullet points). Each li is one item.
-      Change the items below, then add one more li.
-
-      QUIZ H5: If you change ul to ol, what happens?
-        A) The bullets turn into numbers 1, 2, 3
-        B) The list disappears
-        C) The text turns red
-      Try it and see! My answer: A
-    -->
-    <div class="about-row">
-     <ol class="likes">
-       <li>Minecraft</li>
-       <li>Roblox</li>
-       <li>Coding</li>
-     </ol>
-     <div class="slides">
-       <img src="images/minecraft.png" alt="Minecraft">
-       <img src="images/Roblox.png" alt="Me coding in Roblox Studio">
-       <img src="images/Wordle.png" alt="My wordle game">
-     </div>
-    </div>
-    <!--
-      THINK ABOUT IT (no wrong answers, write your thoughts here):
-      Why do you think websites use h1, h2 and h3 for headings
-      instead of just making normal text bigger?
-      My thoughts: IDK
-    -->
-  </section>
-
-
-  <!-- ================= CONTACT ================= -->
-  <section id="contact" class="section">
-    <h2 class="section-title">03 / Contact</h2>
-
-    <!--
-      This is a link. href is WHERE it goes. The words in the middle are what you see.
-      MISSION H5: Ask your teacher what link to put here (maybe a GitHub page or a school email).
-    -->
-    <a class="big-link" href="https://github.com/singaporeairbsq-coder">Say hi to Bhevin ↗</a>
-<img src="images/snoopy.jpg" alt="Describe what is in the photo" class="my-photo">
-    <!-- Like button. script.js makes the number go up. (Mission J3 in script.js!) -->
-    <p>
-      <button id="like-button" class="button">👍 Like this site</button>
-      <span id="like-count">0</span> likes
-    </p>
-    <button id="fact-button" class="button">💬facts</button>
-    <p id="fact-text"></p>
-  </section>
-
-
-  <!-- ================= THEME BUTTONS ================= -->
-  <!-- These change the colours of the whole site. See script.js and style.css. -->
-  <button id="top-button" class="top-button" title="Back to top">↑ Top</button>
-
-  <div class="theme-box">
-    <p>Pick a theme:</p>
-    <div class="theme-buttons">
-      <button id="light-button">☀️ Light</button>
-      <button id="dark-button">🌙 Dark</button>
-      <button id="ocean-button">🌊 Ocean</button>
-      <button id="forest-button">🌲 Forest</button>
-      <button id="sunset-button">🌅 Sunset</button>
-      <button id="neon-button">⚡ Neon</button>
-    </div>
+  <!-- Fullscreen lightbox for gallery images -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close image preview">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
   </div>
 
 
   <footer class="footer">
-    <p>© <span id="year"></span> Bhevin. Made by me!</p>
+    <p>© <span id="year"></span> Bhevin. Made with HTML, CSS &amp; JavaScript.</p>
   </footer>
 
-  <!--
-    This connects your JavaScript file (the brain of the page).
-    QUIZ H6: Why do you think this line is at the BOTTOM of the page?
-      A) So the buttons already exist when the JavaScript looks for them
-      B) Because the bottom is faster
-      C) It does not matter at all
-    My answer: A
-  -->
   <script src="script.js"></script>
 </body>
 </html>
