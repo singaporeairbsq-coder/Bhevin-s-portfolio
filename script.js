@@ -260,17 +260,116 @@ filterButtons.forEach(function (btn) {
   });
 });
 
-// ========== BACK TO TOP BUTTON ==========
+// ========== BACK TO TOP BUTTON & SCROLL PROGRESS BAR ==========
 const topButton = document.getElementById("top-button");
+const scrollProgress = document.getElementById("scroll-progress");
 
-window.addEventListener("scroll", function () {
+function updateScrollUI() {
   if (window.scrollY > 300) {
     topButton.classList.add("show");
   } else {
     topButton.classList.remove("show");
   }
-});
+
+  if (scrollProgress) {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? Math.min((window.scrollY / scrollable) * 100, 100) : 0;
+    scrollProgress.style.width = progress + "%";
+  }
+}
+
+window.addEventListener("scroll", updateScrollUI, { passive: true });
+updateScrollUI();
 
 topButton.addEventListener("click", function () {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
+
+// ========== SCROLL REVEAL ANIMATIONS ==========
+// Pick which elements animate in when you scroll down to them.
+const revealTargets = [
+  { selector: ".section-title", modifier: "reveal-left" },
+  { selector: ".filter-bar", modifier: "" },
+  { selector: ".project-grid .card", modifier: "reveal-scale", stagger: 90 },
+  { selector: ".about-text", modifier: "" },
+  { selector: ".likes li", modifier: "reveal-left", stagger: 80 },
+  { selector: ".slides img", modifier: "reveal-scale", stagger: 100 },
+  { selector: "#contact .big-link", modifier: "" },
+  { selector: ".my-photo", modifier: "reveal-scale" },
+  { selector: "#contact p", modifier: "" },
+  { selector: "#fact-button", modifier: "" }
+];
+
+const elementsToReveal = [];
+
+revealTargets.forEach(function (group) {
+  const nodes = document.querySelectorAll(group.selector);
+  nodes.forEach(function (el, index) {
+    el.classList.add("reveal");
+    if (group.modifier) {
+      el.classList.add(group.modifier);
+    }
+    if (group.stagger) {
+      el.style.transitionDelay = (index * group.stagger) + "ms";
+    }
+    elementsToReveal.push(el);
+  });
+});
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(function (entries, observer) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        el.classList.add("visible");
+        observer.unobserve(el);
+
+        // Clear the stagger delay after the entrance finishes so hover stays snappy
+        const delayMs = parseFloat(el.style.transitionDelay) || 0;
+        setTimeout(function () {
+          el.style.transitionDelay = "";
+          el.classList.add("settled");
+        }, delayMs + 700);
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -40px 0px"
+  });
+
+  elementsToReveal.forEach(function (el) {
+    revealObserver.observe(el);
+  });
+} else {
+  // Fallback for very old browsers: show everything right away
+  elementsToReveal.forEach(function (el) {
+    el.classList.add("visible", "settled");
+  });
+}
+
+// ========== HIGHLIGHT ACTIVE MENU LINK ON SCROLL ==========
+const navLinks = document.querySelectorAll(".menu a");
+const trackedSections = document.querySelectorAll("section[id]");
+
+if ("IntersectionObserver" in window && trackedSections.length > 0) {
+  const navObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute("id");
+        navLinks.forEach(function (link) {
+          if (link.getAttribute("href") === "#" + id) {
+            link.classList.add("nav-active");
+          } else {
+            link.classList.remove("nav-active");
+          }
+        });
+      }
+    });
+  }, {
+    rootMargin: "-40% 0px -50% 0px"
+  });
+
+  trackedSections.forEach(function (section) {
+    navObserver.observe(section);
+  });
+}

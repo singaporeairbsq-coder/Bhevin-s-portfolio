@@ -127,6 +127,17 @@ a {
   backdrop-filter: blur(10px);
 }
 
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 3px;
+  width: 0%;
+  background: var(--accent);
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
 /*
   QUIZ C2: What would happen if you deleted  display: flex;  above?
     A) The logo and the menu would stack on top of each other
@@ -154,7 +165,8 @@ a {
   :hover means "when the mouse is over it".
   Remove the slash-star and star-slash around the 3 lines below to switch it on.
 */
-.menu a:hover {
+.menu a:hover,
+.menu a.nav-active {
   color: var(--accent);
 }
 
@@ -520,7 +532,7 @@ a {
 .slides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 750px; min-width: 300px; }
 .slides img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--round); cursor: zoom-in; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1); transition: transform 0.25s ease, box-shadow 0.25s ease; }
 .slides img:hover:not(.big) { transform: scale(1.03); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18); }
-.slides img.big { position: fixed; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; background: rgba(0, 0, 0, 0.85); border-radius: 0; z-index: 10; cursor: zoom-out; }
+.slides img.big { position: fixed; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; background: rgba(0, 0, 0, 0.85); border-radius: 0; z-index: 10; cursor: zoom-out; transform: none; }
 
 
 /* ========== THEME BOX (bottom right corner) ========== */
@@ -579,6 +591,88 @@ a {
   padding: 30px 40px;
   border-top: 1px solid var(--text);
   font-size: 14px;
+}
+
+
+/* ========== SCROLL ANIMATIONS ========== */
+/* Hero elements gently rise into view when the page loads */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero .small-label {
+  animation: heroRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.hero .big-title {
+  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.hero .intro {
+  animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.hero #hello-button {
+  animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+/* Elements start slightly lower and invisible, then glide in on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.reveal-left {
+  transform: translateX(-28px);
+}
+
+.reveal.reveal-scale {
+  transform: scale(0.94) translateY(16px);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* Keep hover snappy on cards and gallery images after they finish revealing */
+.card.reveal.settled {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.slides img.reveal.settled {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero .small-label,
+  .hero .big-title,
+  .hero .intro,
+  .hero #hello-button {
+    animation: none;
+  }
+
+  .reveal,
+  .reveal.reveal-left,
+  .reveal.reveal-scale {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .scroll-progress {
+    transition: none;
+  }
 }
 
 
